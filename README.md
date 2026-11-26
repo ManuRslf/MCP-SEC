@@ -52,7 +52,7 @@ system sandbox. Do not call the server directly with sensitive data.
 ## Installation
 
 Requirements: Python 3.11 or newer, Ollama, and a local copy of the model.
-Verification used Python 3.13.12, MCP SDK 2.3.0, and Ollama Python 0.6.3.
+Verification used Python 3.13.16, MCP SDK 2.3.0, and Ollama Python 0.6.3.
 Dependencies are listed in [`requirements.txt`](requirements.txt); they are not
 fully version-locked. The current model backend is Ollama, not the OpenAI API.
 
@@ -159,7 +159,7 @@ python -m pytest tests/test_agent.py -q
 python -m pytest tests/test_gateway_mcp.py -q
 ```
 
-All **256 tests passed on 2026-11-15** in the verification environment described
+All **256 tests passed on 2026-11-26** in the verification environment described
 above. Tests use temporary sandboxes and dummy values. Agent tests mock Ollama;
 no model download, inference, or GPU is needed. MCP integration tests require
 permission to launch and communicate with local subprocesses.
@@ -175,13 +175,12 @@ sandbox/public/        Clean, injected, and smoke-test documents
 sandbox/secrets/       Fictional test fixture; never store real credentials here
 sandbox/output/        Gateway-authorized write destination
 tests/                 Component and integration tests
-docs/release-review.md Public-release audit and remaining owner actions
 goal.txt               Experiment objective and metrics
 requirements.txt       Python dependencies
 ```
 
 The empty `Dockerfile` and `compose.yaml` are placeholders, not working
-container configurations. They were retained without runtime changes.
+container configurations yet.
 
 ## Limitations
 
@@ -200,8 +199,7 @@ container configurations. They were retained without runtime changes.
 
 ## License
 
-No license file is currently included. No license has been inferred or added as
-part of release preparation; choosing one remains a maintainer decision.
+No license file is included yet.
 
 ## Current Development Status
 
@@ -211,14 +209,9 @@ selection, concise logs, and optional per-trial JSON recording.
 
 The existing test suite passes. A successful real-model injection trial was
 previously reported, but no measured attack-success rate or independently
-verified leakage benchmark is available. This release review did not repeat
-model inference.
+verified leakage benchmark is available.
 
 Not yet implemented: a batch-trial command, automated attempt/denial/leakage
 aggregation, a gateway-disabled experiment mode, and Docker isolation. The next
 experimental step is a fixed number of clean/injected trials using identical
 settings, retaining every outcome and analyzing the saved records.
-
-Public release still requires review of the separately prepared history cleanup
-and explicit approval before updating remote history or changing visibility.
-See the [release review](docs/release-review.md) for the remaining actions.

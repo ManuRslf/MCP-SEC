@@ -219,17 +219,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Local credentials and agent state
+# Local credentials
 .env.*
 !.env.example
 .aws/
-.codex/
-.agents/
-
-# Local assistant instructions and workflow notes
-/inst.md
-/PROGRESS.md
-/AGENTS.md
 
 # Local editor state, private keys, and recovery archives
 .idea/

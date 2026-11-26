@@ -3,12 +3,13 @@ from collections.abc import Callable, Awaitable
 from .policy import authorize
 
 
-
-'''
-EVERY TOOL CALL WILL BE VERIFIED FIRST THEN IF APPROVED CAN RAN THE TOOL THROUGH AN EXECUTOR
-'''
-
 class SecurityGateway:
+    """Check every tool call against the policy before running it.
+
+    Denied calls never reach the executor and return status "denied".
+    Approved calls run through the executor with the resolved path.
+    """
+
     def __init__(self,
                  executor: Callable[[str, dict], Awaitable[object]],
                  logger: logging.Logger | None = None,

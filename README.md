@@ -199,7 +199,7 @@ container configurations yet.
 
 ## License
 
-No license file is included yet.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Current Development Status
 
